@@ -71,6 +71,9 @@ Route::get('/form-review-kelas', [LandingController::class, 'form_review_kelas']
 Route::get('/form-daftar-hadir-bimtek', function () {
     return view('pages.random.form_daftar_hadir_bimtek');
 });
+Route::get('/survey-academy', function() {
+    return view('pages.random.survey-video');
+});
 
 /** TOOLS */
 Route::prefix('tools')->group(function () {
