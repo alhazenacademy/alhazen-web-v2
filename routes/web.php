@@ -74,6 +74,9 @@ Route::get('/form-daftar-hadir-bimtek', function () {
 Route::get('/survey-academy', function() {
     return view('pages.random.survey-video');
 });
+Route::get('/daftar-hadir-pkl', function() {
+    return view('pages.tools.absensi-pkl.absensi-pkl');
+});
 
 /** TOOLS */
 Route::prefix('tools')->group(function () {
