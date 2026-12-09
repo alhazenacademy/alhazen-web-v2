@@ -183,7 +183,7 @@
             ],
         ]" />
 
-    <x-event.ramadhan_technoclass.certificate-kelulusan />
+    {{-- <x-event.ramadhan_technoclass.certificate-kelulusan /> --}}
 
     <x-tutors title="Tim Pengajar Alhazen"
         description="Setiap pengajar di Alhazen adalah praktisi teknologi, pendidik kreatif, dan sahabat belajar anak."
