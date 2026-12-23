@@ -7,6 +7,17 @@
     <title>Pendaftaran kajian kenakalan remaja</title>
     <meta name="description"
         content="Kajian online gratis bersama Ustadz dr. Raehanul Bahraen, M.Sc, Sp.PK. Jumat, 29 Januari 2027, 08.30 sampai 09.30 WIB via Zoom.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kajian Kenakalan Remaja - Ketika Kenakalan Remaja Bukan Lagi Sekadar Kenakalan">
+    <meta property="og:description"
+        content="Kajian online gratis bersama Ustadz dr. Raehanul Bahraen, M.Sc, Sp.PK. Jumat, 29 Januari 2027, 08.30 sampai 09.30 WIB via Zoom.">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('assets/custom/kajian-madinahplus-minhaj/og.jpeg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kajian Kenakalan Remaja - Ketika Kenakalan Remaja Bukan Lagi Sekadar Kenakalan">
+    <meta name="twitter:description"
+        content="Kajian online gratis bersama Ustadz dr. Raehanul Bahraen, M.Sc, Sp.PK. Jumat, 29 Januari 2027, 08.30 sampai 09.30 WIB via Zoom.">
+    <meta name="twitter:image" content="{{ asset('assets/custom/kajian-madinahplus-minhaj/og.jpeg') }}">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Roboto:wght@400;500;700&display=swap">
@@ -1210,19 +1221,20 @@
                                 nominal dan tanggal transfer terlihat jelas pada file.</p>
                             <p class="salah" id="e-bukti"></p>
                             <div id="adafile" hidden>
-                                <p style="margin-top:10px"><strong>Lampirkan juga file ini di chat WhatsApp</strong>,
-                                    karena file tidak ikut terkirim otomatis.</p><button type="button" class="teksbtn"
+                                <p style="margin-top:10px"><strong>File bukti transfer otomatis terkirim</strong> bersama
+                                    data pendaftaran Anda.</p><button type="button" class="teksbtn"
                                     id="hapusfile">Hapus file</button>
                             </div>
                         </div>
                         <div class="dua-tombol"><button type="button" class="tombol muda" id="balik">Kembali</button><a
-                                class="tombol gelap" id="kirim" href="https://wa.me/6281383556004" target="_blank"
-                                rel="noopener">Kirim pendaftaran</a></div>
+                                class="tombol gelap" id="kirim"
+                                href="https://chat.whatsapp.com/DfFZFdrx98rBsTlkQMFHBZ?s=cl&amp;p=i&amp;iam=2"
+                                target="_blank" rel="noopener">Kirim pendaftaran</a></div>
                         <div class="lanjut" id="lanjut" role="status" hidden>
-                            <p><strong>Pesannya sudah Anda kirim?</strong> Pendaftaran baru masuk setelah pesan itu
-                                terkirim di WhatsApp.</p>
-                            <p>Kalau WhatsApp tidak terbuka, salin pesannya dan kirim ke 0813 8355 6004.</p>
-                            <button type="button" class="teksbtn" id="salin">Salin pesan pendaftaran</button>
+                            <p><strong>Pendaftaran Anda sudah kami terima.</strong> Silakan bergabung ke grup WhatsApp
+                                kajian untuk mendapatkan tautan Zoom dan info terkini.</p>
+                            <p>Kalau grup tidak terbuka otomatis, salin tautannya:</p>
+                            <button type="button" class="teksbtn" id="salin">Salin tautan grup</button>
                         </div>
                     </div>
                 </form>
@@ -1365,7 +1377,7 @@
     <script>
         {
  // URL Web App Google Apps Script yang sudah di-deploy. Panduan: .ai/brief/kajian-madinahplus-minhaj/apps-script.md
- const NOMOR='6281383556004',APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxYvt65m1NBRwNoPg4jQrgftmnAn_evpTu-K0-c-DrITCYh2nQS5TpPBR67g-ssMOfR/exec',$=i=>document.getElementById(i),form=$('form'),kirim=$('kirim'),berkas=$('bukti');
+ const GRUP='https://chat.whatsapp.com/DfFZFdrx98rBsTlkQMFHBZ?s=cl&p=i&iam=2',APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxYvt65m1NBRwNoPg4jQrgftmnAn_evpTu-K0-c-DrITCYh2nQS5TpPBR67g-ssMOfR/exec',$=i=>document.getElementById(i),form=$('form'),kirim=$('kirim'),berkas=$('bukti');
  const nilai=i=>$(i).value.trim(),status=()=>form.querySelector('[name=status]:checked')?.value||'';
  const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -1395,9 +1407,6 @@
   pasang(false);
  }
 
- const pesan=()=>["Assalamu'alaikum, saya ingin mendaftar kajian Ketika Kenakalan Remaja Bukan Lagi Sekadar Kenakalan.","",
-  ...[['Nama',nilai('nama')],['Email',nilai('email')],['Domisili',nilai('kota')],['Status',status()],['No. WhatsApp',nilai('wa')],['Asal sekolah ananda',nilai('sekolah')],['Jenjang ananda',nilai('jenjang')],['Tahu dari',nilai('sumber')],['Infaq',berkas.files.length?'bukti transfer saya lampirkan di chat ini':'']]
-   .filter(b=>b[1]).map(b=>b[0]+': '+b[1])].join('\n');
  let pernah=false;
  const cek=()=>{
   const s={nama:nilai('nama').length<2?'Tulis nama lengkap Anda.':'',
@@ -1410,7 +1419,7 @@
   for(const [k,t] of Object.entries(s)){$('e-'+k).textContent=t;$(k)?.setAttribute('aria-invalid',t?'true':'false');if(t&&!awal)awal=k==='status'?'s1':k}
   return awal};
  const bagian=n=>{$('b1').hidden=n!==1;$('b2').hidden=n!==2;$('b'+n).querySelector('h3').focus({preventScroll:true});gulir(form)};
- const segar=()=>{kirim.href='https://wa.me/'+NOMOR+'?text='+encodeURIComponent(pesan());if(pernah)cek()};
+ const segar=()=>{kirim.href=GRUP;if(pernah)cek()};
  const tampilfile=()=>{const f=berkas.files[0];$('namafile').textContent=f?f.name:'Pilih file bukti transfer (opsional)';$('adafile').hidden=!f};
  // Kirim data pendaftaran diam-diam ke Google Sheets. Bila gagal pun pendaftaran tetap sah lewat WhatsApp.
  const bacaFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const s=String(r.result||'');res(s.slice(s.indexOf(',')+1))};r.onerror=()=>rej(r.error||new Error('Gagal membaca file.'));r.readAsDataURL(f)});
@@ -1429,7 +1438,7 @@
  form.addEventListener('submit',e=>{e.preventDefault();if(!$('b2').hidden)return;pernah=true;const k=cek();if(k)$(k).focus();else bagian(2)});
  $('balik').addEventListener('click',()=>bagian(1));
  kirim.addEventListener('click',e=>{segar();const k=cek();if(k){e.preventDefault();bagian(1);$(k).focus();return}kirimSheet();$('salin').textContent='Salin pesan pendaftaran';$('lanjut').hidden=false});
- $('salin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pesan());$('salin').textContent='Pesan tersalin'}catch{$('salin').textContent='Gagal menyalin, ketik manual ke 0813 8355 6004'}});
+ $('salin').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(GRUP);$('salin').textContent='Tautan tersalin'}catch{$('salin').textContent='Gagal menyalin, buka chat.whatsapp.com'}});
  segar();
 }
     </script>
