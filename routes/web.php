@@ -55,6 +55,9 @@ Route::prefix('webinar')->group(function () {
     Route::get('/santri-dan-teknologi', function () {
         return view('pages.event.webinar.santri-dan-teknologi');
     })->name('santri-dan-teknologi');
+    Route::get('/kajian-madinahplus-minhaj', function () {
+        return view('pages.event.webinar.kajian-madinahplus-minhaj');
+    });
 });
 
 /** UJIAN */
@@ -71,10 +74,10 @@ Route::get('/form-review-kelas', [LandingController::class, 'form_review_kelas']
 Route::get('/form-daftar-hadir-bimtek', function () {
     return view('pages.random.form_daftar_hadir_bimtek');
 });
-Route::get('/survey-academy', function() {
+Route::get('/survey-academy', function () {
     return view('pages.random.survey-video');
 });
-Route::get('/daftar-hadir-pkl', function() {
+Route::get('/daftar-hadir-pkl', function () {
     return view('pages.tools.absensi-pkl.absensi-pkl');
 });
 
